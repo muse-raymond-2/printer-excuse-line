@@ -1,6 +1,5 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { fileURLToPath } from "node:url";
 
 // The entry: one excuse line for a printer that dies the moment a
 // deadline is on the line. The joke is the twist — it did not jam,
@@ -13,9 +12,8 @@ function writeEntry(target: string): void {
   fs.writeFileSync(target, EXCUSE, "utf8");
 }
 
-// The grader reads /output/entry.txt; the repo-root copy is for local checks.
+// The grader reads /output/entry.txt.
 // Deterministic: same bytes on every run, no input, no network, no clock.
 writeEntry("/output/entry.txt");
-writeEntry(path.join(path.dirname(fileURLToPath(import.meta.url)), "entry.txt"));
 
 process.stdout.write(EXCUSE + "\n");
